@@ -1,11 +1,19 @@
--- let treesitter win over vimtex
+-- Let treesitter win over vimtex
 vim.g.vimtex_syntax_enabled = 0
 vim.g.vimtex_syntax_conceal_disable = 1
--- do not automatically open the quickfix window
+-- Do not automatically open the quickfix window
 vim.g.vimtex_quickfix_mode = 0
 
+vim.g.vimtex_toc_config = {
+  layers = { 'content' },
+  tocdepth = 2,
+  show_help = 0,
+  show_numbers = 1,
+  split_width = 40,
+}
+
 if vim.env.SSH_CONNECTION ~= nil then
-  -- Use http server + firefox :')
+  -- Use sshfs maybe
   vim.g.vimtex_view_enabled = 0
 elseif vim.fn.has 'mac' == 1 then
   vim.g.vimtex_view_method = 'skim'

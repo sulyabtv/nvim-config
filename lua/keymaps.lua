@@ -1,6 +1,6 @@
 -- [[ Basic Keymaps ]]
 
--- fix C-i to work with iTerm2
+-- Fix C-i to work with iTerm2
 vim.keymap.set('n', '<C-i>', '<C-i>', { desc = 'Jumplist forward' })
 
 -- Ctrl+S saves in normal, insert and visual modes
@@ -28,7 +28,7 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   callback = function() vim.hl.on_yank() end,
 })
 
--- toggle tmux status bar
+-- Toggle tmux status bar
 vim.keymap.set('n', '<leader>tx', function()
   if vim.env.TMUX then
     vim.fn.system [[tmux set status #{?status,off,on}]]
@@ -37,7 +37,7 @@ vim.keymap.set('n', '<leader>tx', function()
   end
 end, { desc = 'Toggle tmux status bar' })
 
--- toggle neovim statusline
+-- Toggle neovim statusline
 vim.keymap.set('n', '<leader>tS', function() vim.o.laststatus = vim.o.laststatus == 0 and 3 or 0 end, { desc = 'Toggle statusline' })
 
 -- Toggle spellcheck
@@ -69,7 +69,7 @@ vim.keymap.set('x', 'p', function() paste_over_selection(false) end, { desc = 'P
 vim.keymap.set('x', 'gp', function() paste_over_selection(true) end, { desc = 'Paste last cut over selection' })
 vim.keymap.set('x', 'gP', '"cP', { desc = 'Paste last cut over selection (keep the cut)' })
 
--- vim pack shortcuts
+-- Vim pack shortcuts
 vim.keymap.set('n', '<leader>pu', function() vim.pack.update(nil, { force = true }) end, { desc = 'Pack: update plugins' })
 vim.keymap.set('n', '<leader>pi', function() vim.pack.update(nil, { offline = true }) end, { desc = 'Pack: list installed plugins' })
 vim.keymap.set('n', '<leader>pd', function()
@@ -93,28 +93,48 @@ vim.keymap.set('n', '<leader>pd', function()
   end)
 end, { desc = 'Delete an inactive plugin' })
 
--- yank absolute path of current file
+-- Yank absolute path of current file
 vim.keymap.set('n', '<leader>yp', function()
   local p = vim.fn.expand '%:p'
   vim.fn.setreg('+', p)
   vim.notify(p)
 end, { desc = 'Yank absolute path' })
 
--- yank path relative to cwd
+-- Yank path relative to cwd
 vim.keymap.set('n', '<leader>yr', function()
   local p = vim.fn.expand '%:.'
   vim.fn.setreg('+', p)
   vim.notify(p)
 end, { desc = 'Yank relative path' })
 
--- open window splits
+-- Open window splits
 vim.keymap.set('n', '<leader>-', '<Cmd>split<CR>', { desc = 'New horizontal split' })
 vim.keymap.set('n', '<leader>|', '<Cmd>vsplit<CR>', { desc = 'New vertical split' })
 
--- close current tabpage/window
+-- Close current tabpage/window
 vim.keymap.set('n', '<leader>xt', '<Cmd>tabclose<CR>', { desc = 'Close current tab' })
 vim.keymap.set('n', '<leader>xw', '<Cmd>close<CR>', { desc = 'Close current window' })
 vim.keymap.set('n', '<leader>xn', '<Cmd>qa<CR>', { desc = 'Close Neovim' })
+
+-- Use q to close certain windows
+vim.api.nvim_create_autocmd('FileType', {
+  group = vim.api.nvim_create_augroup('close-with-q', { clear = true }),
+  pattern = { 'qf', 'help', 'query' },
+  callback = function(ev)
+    vim.bo[ev.buf].buflisted = false
+    -- map after the ftplugin has run, and only if nothing else claimed q
+    vim.schedule(function()
+      if not vim.api.nvim_buf_is_valid(ev.buf) then return end
+      for _, m in ipairs(vim.api.nvim_buf_get_keymap(ev.buf, 'n')) do
+        if m.lhs == 'q' then return end
+      end
+      vim.keymap.set('n', 'q', function()
+        if not pcall(vim.cmd.close) then return end -- last window: leave it
+        pcall(vim.api.nvim_buf_delete, ev.buf, { force = true })
+      end, { buffer = ev.buf, silent = true, desc = 'Close window' })
+    end)
+  end,
+})
 
 -- Tab to toggle fold
 ---@diagnostic disable-next-line: param-type-mismatch
