@@ -107,55 +107,27 @@ vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 -- Preview substitutions in buffer
 vim.o.inccommand = 'nosplit'
 
--- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
+-- If performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
 -- instead raise a dialog asking if you wish to save the current file(s)
 vim.o.confirm = true
 
--- tab config
+-- Tab config
 vim.o.expandtab = true -- use spaces unless overridden per filetype
 vim.o.shiftwidth = 4
 vim.o.tabstop = 4
 vim.o.softtabstop = 4
 
--- rounded borders
+-- Rounded borders
 vim.o.winborder = 'rounded'
 
--- hack to hide the winseparator between explorer sidebar and editor
-local function hide_layoutbox_sep()
-  -- what bg does the editor use?
-  local normal = vim.api.nvim_get_hl(0, { name = 'Normal' })
-  local bg = normal.bg
-  if not bg then return end
-
-  vim.api.nvim_set_hl(0, 'WinSeparatorHidden', { fg = bg, bg = bg })
-
-  for _, w in ipairs(vim.api.nvim_list_wins()) do
-    if vim.api.nvim_win_is_valid(w) then
-      local ok, buf = pcall(vim.api.nvim_win_get_buf, w)
-      if ok and vim.bo[buf].filetype == 'snacks_layout_box' then
-        local wh = vim.wo[w].winhighlight
-        if not wh:find('WinSeparator:WinSeparatorHidden', 1, true) then
-          pcall(function() vim.wo[w].winhighlight = (wh ~= '' and wh .. ',' or '') .. 'WinSeparator:WinSeparatorHidden' end)
-        end
-      end
-    end
-  end
-end
-
-vim.api.nvim_create_autocmd({ 'WinResized', 'ColorScheme' }, {
-  callback = function()
-    vim.schedule(function() pcall(hide_layoutbox_sep) end)
-  end,
-})
-
--- conceal links, etc.
+-- Conceal links, etc.
 vim.opt.conceallevel = 2
 vim.opt.concealcursor = 'nc'
 
--- code folding
+-- Code folding
 vim.o.foldlevelstart = 1 -- start with all but outermost fold closed
 
--- remember folds when switching between buffers
+-- Remember folds when switching between buffers
 local fold_group = vim.api.nvim_create_augroup('remember-folds', { clear = true })
 
 vim.api.nvim_create_autocmd({ 'BufWinLeave' }, {
@@ -208,5 +180,6 @@ vim.diagnostic.config {
     end,
   },
 }
+
 -- Start with inline diagnostics disabled
 vim.diagnostic.enable(false)

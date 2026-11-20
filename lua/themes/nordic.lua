@@ -6,7 +6,7 @@ local P = {}
 require('nordic').setup {
   after_palette = function(palette)
     P.selection_bg = { bg = palette.gray2 }
-    P.selection_bg_light = { bg = palette.gray2 }
+    P.selection_bg_light = { bg = palette.gray1 }
     P.dark_bg = { bg = palette.bg_float_border }
     P.dark_fg = { fg = palette.gray1 }
     P.dark = { bg = P.dark_bg.bg, fg = P.dark_fg.fg }
@@ -66,6 +66,7 @@ require('nordic').setup {
     highlights.LspReferenceText = P.selection_bg_light
     highlights.LspSignatureActiveParameter.bg = P.light.bg
     -- Other fixes
+    highlights.WinSeparator.fg = P.selection_bg.bg
     highlights.FloatBorder = P.light_bg_only
     highlights.NormalFloat.bg = P.light.bg
     highlights.NoiceCmdlineIconSearch.bg = P.light.bg
