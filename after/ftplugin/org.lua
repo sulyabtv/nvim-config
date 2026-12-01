@@ -2,10 +2,6 @@ vim.opt_local.shiftwidth = 2
 vim.opt_local.tabstop = 2
 vim.opt_local.softtabstop = 2
 
--- Do not word wrap for orgmode to deal with ugly links
--- instead, hard wrap manually using gq as necessary
-vim.opt_local.wrap = false
-
 -- Map "meta return" in insert mode
 vim.keymap.set(
   'i',

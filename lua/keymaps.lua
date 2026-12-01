@@ -22,10 +22,11 @@ vim.keymap.set({ 'i' }, '<M-/>', function() require('mini.comment').toggle_lines
 vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
 
 -- Highlight when yanking (copying) text
+local hl_op = vim.hl.hl_op or vim.hl.on_yank -- hl_op is the (new) 0.13 name
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
   group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-  callback = function() vim.hl.on_yank() end,
+  callback = function() hl_op() end,
 })
 
 -- Toggle tmux status bar
