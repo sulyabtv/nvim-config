@@ -34,6 +34,29 @@ require('snacks').setup {
   notifier = { enabled = true },
   picker = {
     enabled = true,
+    actions = {
+      -- Move a fifth of the list at a time, like the global <M-Up>/<M-Down> maps.
+      list_few_up = function(picker) picker.list:move(-math.max(1, math.floor(picker.list:height() / 5))) end,
+      list_few_down = function(picker) picker.list:move(math.max(1, math.floor(picker.list:height() / 5))) end,
+    },
+    win = {
+      input = {
+        keys = {
+          -- <C-L> to send results to the location list
+          ['<C-l>'] = { 'loclist', mode = { 'i', 'n' } },
+          ['<M-Up>'] = { 'list_few_up', mode = { 'i', 'n' } },
+          ['<M-Down>'] = { 'list_few_down', mode = { 'i', 'n' } },
+        },
+      },
+      list = {
+        keys = {
+          -- <C-L> to send results to the location list
+          ['<C-l>'] = 'loclist',
+          ['<M-Up>'] = 'list_few_up',
+          ['<M-Down>'] = 'list_few_down',
+        },
+      },
+    },
     sources = {
       explorer = {
         exclude = { '.git' },
