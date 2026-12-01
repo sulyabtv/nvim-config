@@ -120,7 +120,7 @@ vim.keymap.set('n', '<leader>xn', '<Cmd>qa<CR>', { desc = 'Close Neovim' })
 -- Use q to close certain windows
 vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('close-with-q', { clear = true }),
-  pattern = { 'qf', 'help', 'query' },
+  pattern = { 'qf', 'help', 'query', 'gitsigns-blame' },
   callback = function(ev)
     vim.bo[ev.buf].buflisted = false
     -- map after the ftplugin has run, and only if nothing else claimed q
