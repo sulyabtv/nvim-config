@@ -56,16 +56,27 @@ require('nordic').setup {
     vim.g.terminal_color_15 = palette.white3
   end,
 
-  on_highlight = function(highlights)
+  on_highlight = function(highlights, palette)
     -- Don't make search results bold
     highlights.Search.bold = false
     highlights.IncSearch.bold = false
+
     -- Fix LSP-related highlighting
     highlights.LspReferenceRead = P.selection_bg_light
     highlights.LspReferenceWrite = P.selection_bg_light
     highlights.LspReferenceText = P.selection_bg_light
     highlights.LspSignatureActiveParameter.bg = P.light.bg
-    -- Other fixes
+
+    -- Custom groups for lualine
+    highlights.LualineTabActive = { fg = palette.black0, bg = palette.red.base, bold = true }
+    highlights.LualineTabInactive = { fg = palette.white1, bg = palette.gray4 }
+    highlights.LualineTabSep = { fg = palette.black1, bg = palette.gray4 }
+    highlights.LualineWinbar = { fg = palette.blue1, bg = palette.gray1 }
+    highlights.LualineWinbarNC = { fg = palette.gray5, bg = palette.black1 }
+    highlights.LualineSep = { fg = palette.black1, bg = palette.gray1 }
+    highlights.LualineSepFill = { fg = palette.gray1, bg = palette.black1 }
+
+    -- Other assorted fixes
     highlights.WinSeparator.fg = P.selection_bg.bg
     highlights.FloatBorder = P.light_bg_only
     highlights.NormalFloat.bg = P.light.bg

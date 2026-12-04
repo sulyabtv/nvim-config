@@ -20,9 +20,7 @@ require 'plugins.markdown-toc'
 require 'plugins.mkdnflow'
 require 'plugins.vimtex'
 require 'plugins.scrolleof'
-require 'plugins.bufferline'
+require 'themes' -- colorscheme before lualine
 require 'plugins.lualine'
 require 'plugins.nvim-orgmode'
 require 'plugins.window-picker'
-
-require 'themes'

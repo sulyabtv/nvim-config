@@ -9,13 +9,20 @@ require('which-key').setup {
   win = {
     no_overlap = false,
   },
-  -- Document existing key chains
-  -- spec = {
-  --   { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
-  --   { '<leader>t', group = '[T]oggle' },
-  --   { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
-  --   { 'gr', group = 'LSP Actions', mode = { 'n' } },
-  -- },
+  -- Group names for the leader prefixes
+  spec = {
+    { '<leader>s', group = 'Search', mode = { 'n', 'x' } },
+    { '<leader>so', group = 'Org' },
+    { '<leader>S', group = 'Session' },
+    { '<leader>g', group = 'Git', mode = { 'n', 'x' } },
+    { '<leader>gl', group = 'Git log', mode = { 'n', 'x' } },
+    { '<leader>h', group = 'History' },
+    { '<leader>l', group = 'LSP', mode = { 'n', 'x' } },
+    { '<leader>o', group = 'Org' },
+    { '<leader>p', group = 'Plugins' },
+    { '<leader>t', group = 'Toggle' },
+    { '<leader>T', group = 'Tab' },
+    { '<leader>x', group = 'Close' },
+    { '<leader>y', group = 'Yank' },
+  },
 }
-
--- vim: ts=2 sts=2 sw=2 et
