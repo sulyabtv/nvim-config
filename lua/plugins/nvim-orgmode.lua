@@ -17,7 +17,7 @@ require('orgmode').setup {
   org_log_into_drawer = 'LOGBOOK',
   org_agenda_hide_empty_blocks = true,
   org_agenda_text_search_extra_files = { 'agenda-archives' },
-  org_agenda_span = 'day',
+  org_agenda_span = 'week',
 
   org_priority_highest = 'A',
   org_priority_lowest = 'E',
@@ -51,6 +51,26 @@ require('orgmode').setup {
           type = 'tags_todo',
           match = '+personal+DEADLINE<="<today>"|+personal+SCHEDULED<="<today>"',
           org_agenda_overriding_header = 'Personal',
+        },
+      },
+    },
+    c = {
+      description = 'Chores (tasks due)',
+      types = {
+        {
+          type = 'tags_todo',
+          match = '+chores+DEADLINE<="<today>"|+chores+SCHEDULED<="<today>"',
+          org_agenda_overriding_header = 'Chores',
+        },
+      },
+    },
+    h = {
+      description = 'Hobbies (tasks due)',
+      types = {
+        {
+          type = 'tags_todo',
+          match = '+hobbies+DEADLINE<="<today>"|+hobbies+SCHEDULED<="<today>"',
+          org_agenda_overriding_header = 'Hobbies',
         },
       },
     },
