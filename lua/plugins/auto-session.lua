@@ -16,9 +16,9 @@ end
 require('auto-session').setup {
   pre_save_cmds = { 'ScopeSaveState' },
   save_extra_cmds = { save_tab_names },
-  post_restore_cmds = { 'ScopeLoadState', function() Snacks.explorer.open { focus = false } end },
+  post_restore_cmds = { 'ScopeLoadState' },
 }
 
-vim.keymap.set('n', '<leader>sr', '<cmd>AutoSession search<cr>', { desc = 'Search sessions' })
-vim.keymap.set('n', '<leader>ss', '<cmd>AutoSession save<cr>', { desc = 'Save session' })
-vim.keymap.set('n', '<leader>sa', '<cmd>AutoSession toggle<cr>', { desc = 'Toggle autosave' })
+vim.keymap.set('n', '<leader>Sr', '<cmd>AutoSession search<cr>', { desc = 'Restore a session' })
+vim.keymap.set('n', '<leader>Ss', '<cmd>AutoSession save<cr>', { desc = 'Save session' })
+vim.keymap.set('n', '<leader>ta', '<cmd>AutoSession toggle<cr>', { desc = 'Toggle session autosave' })

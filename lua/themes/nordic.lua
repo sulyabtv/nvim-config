@@ -67,6 +67,43 @@ require('nordic').setup {
     highlights.LspReferenceText = P.selection_bg_light
     highlights.LspSignatureActiveParameter.bg = P.light.bg
 
+    -- Telescope fixes, here because nordic defines these groups itself
+    local tl_normal = { fg = palette.fg, bg = P.dark_bg.bg }
+    local tl_border = { fg = P.light.fg, bg = P.dark_bg.bg }
+    for _, g in ipairs {
+      'TelescopeNormal',
+      'TelescopePrompt',
+      'TelescopePromptNormal',
+      'TelescopeResultsNormal',
+      'TelescopePreviewNormal',
+      'TelescopeMultiSelection',
+    } do
+      highlights[g] = tl_normal
+    end
+    for _, g in ipairs { 'TelescopeBorder', 'TelescopePromptBorder', 'TelescopeResultsBorder', 'TelescopePreviewBorder' } do
+      highlights[g] = tl_border
+    end
+    for _, g in ipairs { 'TelescopeTitle', 'TelescopePromptTitle', 'TelescopeResultsTitle', 'TelescopePreviewTitle' } do
+      highlights[g] = tl_border
+    end
+    highlights.TelescopeSelection = P.selection_bg_light
+    highlights.TelescopeSelectionCaret = { fg = P.light.fg, bg = P.selection_bg_light.bg }
+    highlights.TelescopeMatching = { fg = P.light.fg }
+    highlights.TelescopePromptPrefix = { fg = P.light.fg, bg = tl_normal.bg }
+    highlights.TelescopeMultiIcon = { fg = palette.magenta.bright, bg = tl_normal.bg }
+    highlights.TelescopePreviewLine = P.selection_bg_light
+    highlights.TelescopeResultsComment = P.comment
+    -- git status markers (file browser, git_status): telescope links these to
+    -- Diff*, which carry a line background in nordic
+    highlights.TelescopeResultsDiffAdd = { fg = palette.git.add }
+    highlights.TelescopeResultsDiffChange = { fg = palette.git.change }
+    highlights.TelescopeResultsDiffDelete = { fg = palette.git.delete }
+    -- Telescope-egrepify
+    highlights.EgrepifyFile = { fg = P.light.fg, bold = true }
+    highlights.EgrepifySuffix = P.comment
+    highlights.EgrepifyLnum = P.comment
+    highlights.EgrepifyCol = P.comment
+
     -- Custom groups for lualine
     highlights.LualineTabActive = { fg = palette.black0, bg = palette.red.base, bold = true }
     highlights.LualineTabInactive = { fg = palette.white1, bg = palette.gray4 }

@@ -12,6 +12,7 @@ require 'plugins.treesitter-textobjects'
 require 'plugins.lint'
 
 require 'plugins.snacks'
+require 'plugins.telescope'
 require 'plugins.scope'
 require 'plugins.auto-session'
 require 'plugins.leap'

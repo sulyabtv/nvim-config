@@ -122,9 +122,25 @@ vim.lsp.enable 'org'
 
 require('org-bullets').setup()
 
--- Make verbatim visually distinct from code
+-- Register new org files (that match org_agenda_files) to the agenda file list on write,
+-- so Telescope org pickers and such are aware of their existence
+vim.api.nvim_create_autocmd('BufWritePost', {
+  pattern = { '*.org', '*.org_archive' },
+  group = vim.api.nvim_create_augroup('org-register-new-files', { clear = true }),
+  callback = function(ev)
+    local files = require('orgmode').files
+    local path = vim.fn.resolve(vim.fn.fnamemodify(ev.file, ':p'))
+    if not files.files[path] then files:load_file(path, { persist = true }) end
+  end,
+})
+
 vim.api.nvim_create_autocmd('ColorScheme', {
   callback = function()
+    -- orgmode only defines its @org.* groups once the first org buffer is
+    -- opened, so previews of org files are plain text until then.
+    -- Define them with the colorscheme instead.
+    require('orgmode.colors.highlights').define_highlights()
+    -- Make verbatim visually distinct from code
     vim.api.nvim_set_hl(0, '@org.verbatim', { link = 'Constant' })
     vim.api.nvim_set_hl(0, '@org.verbatim.delimiter', { link = 'Constant' })
   end,
