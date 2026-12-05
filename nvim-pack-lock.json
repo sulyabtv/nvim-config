@@ -180,6 +180,11 @@
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",
       "src": "https://github.com/folke/which-key.nvim"
     },
+    "zotcite": {
+      "rev": "82c08fb810c5e04f916c14838116f7a93b93a094",
+      "src": "https://github.com/sulyabtv/zotcite",
+      "version": "'sulyab-staging'"
+    },
     "zpack.nvim": {
       "rev": "27b93dd6dd1a34d803aae5b3f3313546064e6bb0",
       "src": "https://github.com/zuqini/zpack.nvim"

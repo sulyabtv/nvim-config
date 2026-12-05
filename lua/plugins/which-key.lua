@@ -23,6 +23,7 @@ return {
         { '<leader>T', group = 'Tab' },
         { '<leader>x', group = 'Close' },
         { '<leader>y', group = 'Yank' },
+        { '<leader>z', group = 'Zotero' },
       },
     }
   end,
