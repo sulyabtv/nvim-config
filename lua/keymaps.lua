@@ -87,29 +87,10 @@ vim.keymap.set('x', 'p', function() paste_over_selection(false) end, { desc = 'P
 vim.keymap.set('x', 'gp', function() paste_over_selection(true) end, { desc = 'Paste last cut over selection' })
 vim.keymap.set('x', 'gP', '"cP', { desc = 'Paste last cut over selection (keep the cut)' })
 
--- Vim pack shortcuts
-vim.keymap.set('n', '<leader>pu', function() vim.pack.update(nil, { force = true }) end, { desc = 'Pack: update plugins' })
+-- Plugin management
+vim.keymap.set('n', '<leader>pu', '<Cmd>ZPack update<CR>', { desc = 'Pack: Update plugins' })
 vim.keymap.set('n', '<leader>pi', function() vim.pack.update(nil, { offline = true }) end, { desc = 'Pack: list installed plugins' })
-vim.keymap.set('n', '<leader>pd', function()
-  local names = {}
-  for _, p in ipairs(vim.pack.get()) do
-    if not p.active then names[#names + 1] = p.spec.name end
-  end
-  table.sort(names)
-
-  if #names == 0 then
-    vim.notify('No inactive plugins to delete.', vim.log.levels.INFO)
-    return
-  end
-
-  vim.ui.select(names, { prompt = 'Delete plugin:' }, function(choice)
-    if not choice then return end
-    if vim.fn.confirm('Delete ' .. choice .. '?', '&Yes\n&No', 2) == 1 then
-      local ok, err = pcall(vim.pack.del, { choice })
-      if not ok then vim.notify('Could not delete ' .. choice .. ': ' .. tostring(err), vim.log.levels.ERROR) end
-    end
-  end)
-end, { desc = 'Delete an inactive plugin' })
+vim.keymap.set('n', '<leader>pd', '<Cmd>ZPack clean<CR>', { desc = 'Pack: Delete unused plugins' })
 
 -- Yank absolute path of current file
 vim.keymap.set('n', '<leader>yp', function()
