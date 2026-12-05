@@ -30,11 +30,28 @@ local zoom_button = {
 
 -- Fancy pants
 local thin_sep = { function() return '\u{e0b3}' end, color = 'LualineSep', padding = 0 }
-local file_symbols = { modified = '●', readonly = '\u{f023}' } -- instead of [+] / [-]
+local file_symbols = { modified = '●', readonly = '\u{f023}' }
+
+-- Autocmd to track the cwd to show in winbar for terminal windows
+vim.api.nvim_create_autocmd('TermRequest', {
+  desc = 'Track the shell cwd for the winbar',
+  group = vim.api.nvim_create_augroup('lualine-term-cwd', { clear = true }),
+  callback = function(ev)
+    local dir = ev.data.sequence:match '^\027%]7;file://[^/]*(/.*)'
+    if not dir then return end
+    vim.b[ev.buf].term_cwd = dir
+    require('lualine').refresh { scope = 'all', place = { 'winbar' } }
+  end,
+})
+
 local function file_label(name)
-  if vim.bo.filetype ~= 'qf' then return name end
-  local info = vim.fn.getwininfo(vim.api.nvim_get_current_win())[1]
-  return (info and info.loclist == 1) and 'Location List' or 'Quickfix List'
+  if vim.bo.buftype == 'terminal' then
+    name = vim.fn.fnamemodify(vim.b.term_cwd or name:match '^term://(.-)//' or name, ':~')
+  elseif vim.bo.filetype == 'qf' then
+    local info = vim.fn.getwininfo(vim.api.nvim_get_current_win())[1]
+    name = (info and info.loclist == 1) and 'Location List' or 'Quickfix List'
+  end
+  return '%<' .. name -- too long for the window: cut the head, keep the tail and the right side
 end
 
 require('lualine').setup {
@@ -64,6 +81,8 @@ require('lualine').setup {
       {
         'filename',
         path = 1,
+        globalstatus = false,
+        shorting_target = 25,
         symbols = file_symbols,
         fmt = file_label,
         color = 'LualineWinbar',
@@ -93,6 +112,8 @@ require('lualine').setup {
       {
         'filename',
         path = 1,
+        globalstatus = false,
+        shorting_target = 10,
         symbols = file_symbols,
         fmt = file_label,
         color = 'LualineWinbarNC',

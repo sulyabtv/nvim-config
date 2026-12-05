@@ -18,9 +18,7 @@ require('window-picker').setup {
         'snacks_picker_input',
       },
       -- ignore windows with the following buftypes
-      buftype = {
-        'terminal',
-      },
+      buftype = {},
     },
   },
 }

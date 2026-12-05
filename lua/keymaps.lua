@@ -18,8 +18,25 @@ vim.keymap.set('v', '>', '>gv', { desc = 'Indent right' })
 vim.keymap.set({ 'n', 'v' }, '<M-/>', function() vim.cmd 'normal gcc' end, { desc = 'Toggle comment' })
 vim.keymap.set({ 'i' }, '<M-/>', function() require('mini.comment').toggle_lines(vim.fn.line '.', vim.fn.line '.') end, { desc = 'Toggle comment' })
 
--- Double Esc to exit terminal mode
-vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+-- Ctrl-Esc to exit terminal mode
+vim.keymap.set('t', '<C-Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+
+-- Terminal
+-- <leader>b shows the newest one or starts one
+-- <leader>B always starts one
+vim.keymap.set('n', '<leader>b', function()
+  local shells = vim.tbl_filter(function(b) return vim.bo[b].buftype == 'terminal' and vim.bo[b].filetype == '' end, vim.api.nvim_list_bufs())
+  if #shells > 0 then
+    vim.api.nvim_win_set_buf(0, shells[#shells])
+  else
+    vim.cmd.terminal()
+  end
+  vim.cmd.startinsert()
+end, { desc = 'Open terminal here' })
+vim.keymap.set('n', '<leader>B', function()
+  vim.cmd.terminal()
+  vim.cmd.startinsert()
+end, { desc = 'Open a new terminal here' })
 
 -- Highlight when yanking (copying) text
 local hl_op = vim.hl.hl_op or vim.hl.on_yank -- hl_op is the (new) 0.13 name

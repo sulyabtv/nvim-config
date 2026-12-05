@@ -13,10 +13,17 @@ local function save_tab_names()
   return cmds
 end
 
+-- Do not restore buffers that were not shown in any window
+local function wipe_unloaded_buffers()
+  for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+    if not vim.api.nvim_buf_is_loaded(buf) then vim.api.nvim_buf_delete(buf, { force = true }) end
+  end
+end
+
 require('auto-session').setup {
   pre_save_cmds = { 'ScopeSaveState' },
   save_extra_cmds = { save_tab_names },
-  post_restore_cmds = { 'ScopeLoadState' },
+  post_restore_cmds = { 'ScopeLoadState', wipe_unloaded_buffers },
 }
 
 vim.keymap.set('n', '<leader>Sr', '<cmd>AutoSession search<cr>', { desc = 'Restore a session' })
