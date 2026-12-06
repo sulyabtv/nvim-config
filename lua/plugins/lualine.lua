@@ -56,6 +56,10 @@ return {
     require('lualine').setup {
       options = {
         globalstatus = true, -- one global statusline
+        disabled_filetypes = {
+          -- nvim-dap-view draws its own winbar
+          winbar = { 'dap-view', 'dap-repl', 'dap-view-term' },
+        },
         component_separators = { left = '%#LualineSep#\u{e0b1}', right = '%#LualineSep#\u{e0b3}' },
         refresh = {
           events = {

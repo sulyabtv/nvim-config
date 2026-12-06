@@ -13,6 +13,7 @@ return {
         { '<leader>s', group = 'Search', mode = { 'n', 'x' } },
         { '<leader>so', group = 'Org' },
         { '<leader>S', group = 'Session' },
+        { '<leader>d', group = 'Debug' },
         { '<leader>g', group = 'Git', mode = { 'n', 'x' } },
         { '<leader>gl', group = 'Git log', mode = { 'n', 'x' } },
         { '<leader>h', group = 'History' },

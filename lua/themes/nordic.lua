@@ -117,7 +117,18 @@ return {
         highlights.LualineSep = { fg = palette.black1, bg = palette.gray1 }
         highlights.LualineSepFill = { fg = palette.gray1, bg = palette.black1 }
 
+        -- Debugging (signs and dap-view)
+        highlights.DapBreakpoint = { fg = palette.red.base }
+        highlights.DapBreakpointCondition = { fg = palette.yellow.base }
+        highlights.DapBreakpointRejected = { fg = palette.gray5 }
+        highlights.DapLogPoint = { fg = palette.blue1 }
+        highlights.DapStopped = { fg = palette.green.base }
+        highlights.NvimDapViewTab = { fg = palette.gray5, bg = palette.black1 }
+        highlights.NvimDapViewTabSelected = { fg = palette.blue1, bg = palette.black1, bold = true }
+        highlights.NvimDapViewTabFill = { bg = palette.black1 }
+
         -- Other assorted fixes
+        highlights.CursorLine = { bg = palette.gray1 }
         highlights.WinSeparator.fg = P.selection_bg.bg
         highlights.FloatBorder = P.light_bg_only
         highlights.NormalFloat.bg = P.light.bg
