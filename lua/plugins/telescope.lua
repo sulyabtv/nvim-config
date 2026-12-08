@@ -357,13 +357,13 @@ return {
       group = vim.api.nvim_create_augroup('telescope-orgmode-keys', { clear = true }),
       pattern = 'org',
       callback = function(ev)
-        vim.keymap.set('n', '<leader>or', function() org_ext().refile_heading() end, { buffer = ev.buf, desc = 'org refile (picker)' })
-        vim.keymap.set('n', '<leader>oli', function() org_ext().insert_link() end, { buffer = ev.buf, desc = 'org insert link (picker)' })
+        vim.keymap.set('n', '<leader>or', function() org_ext().refile_heading() end, { buf = ev.buf, desc = 'org refile (picker)' })
+        vim.keymap.set('n', '<leader>oli', function() org_ext().insert_link() end, { buf = ev.buf, desc = 'org insert link (picker)' })
         vim.keymap.set(
           'n',
           '<leader>oh',
           function() org_ext().search_headings { only_current_file = true } end,
-          { buffer = ev.buf, desc = 'org headings (this file)' }
+          { buf = ev.buf, desc = 'org headings (this file)' }
         )
       end,
     })

@@ -10,23 +10,23 @@ return {
     leap.opts.preview = function(ch0, ch1, ch2) return not (ch1:match '%s' or (ch0:match '%a' and ch1:match '%a' and ch2:match '%a')) end
 
     -- leap to another spot in the same window
-    vim.keymap.set({ 'n', 'x', 'o' }, 's', '<Plug>(leap)')
+    vim.keymap.set({ 'n', 'x', 'o' }, 's', '<Plug>(leap)', { desc = 'Leap' })
 
     -- leap to a different window
-    vim.keymap.set('n', 'S', '<Plug>(leap-from-window)')
+    vim.keymap.set('n', 'S', '<Plug>(leap-from-window)', { desc = 'Leap to another window' })
 
     -- remote operations
     -- gs{leap}$y, dgs{leap}$ etc.
-    vim.keymap.set({ 'n', 'o' }, 'gs', '<Plug>(leap-remote)')
+    vim.keymap.set({ 'n', 'o' }, 'gs', '<Plug>(leap-remote)', { desc = 'Leap remote' })
 
     -- linewise remote operations
     -- yR{leap} (one line), d10R{leap} (10 lines), etc.
-    vim.keymap.set({ 'o' }, 'R', '<Plug>(leap-remote-line)')
+    vim.keymap.set({ 'o' }, 'R', '<Plug>(leap-remote-line)', { desc = 'Leap remote line' })
 
     -- These commands expect another character as input before leaping, and
     -- select the given text object at the destination (`yarp{leap}`).
-    vim.keymap.set({ 'x', 'o' }, 'ar', '<Plug>(leap-remote-text-object)')
-    vim.keymap.set({ 'x', 'o' }, 'ir', '<Plug>(leap-remote-inner-text-object)')
+    vim.keymap.set({ 'x', 'o' }, 'ar', '<Plug>(leap-remote-text-object)', { desc = 'remote textobject' })
+    vim.keymap.set({ 'x', 'o' }, 'ir', '<Plug>(leap-remote-inner-text-object)', { desc = 'inner remote textobject' })
 
     -- A helper function making it easier to set "clever-f" behavior
     -- (using f/F or t/T instead of ;/, - see the plugin clever-f.vim).

@@ -6,12 +6,22 @@ return {
     'WhoIsSethDaniel/mason-tool-installer.nvim',
   },
   config = function()
+    -- Reference highlights and their removal when the client detaches
+    local highlight_augroup = vim.api.nvim_create_augroup('lsp-highlight', { clear = true })
+    vim.api.nvim_create_autocmd('LspDetach', {
+      group = vim.api.nvim_create_augroup('lsp-detach', { clear = true }),
+      callback = function(event)
+        vim.lsp.util.buf_clear_references(event.buf)
+        vim.api.nvim_clear_autocmds { group = highlight_augroup, buffer = event.buf }
+      end,
+    })
+
     vim.api.nvim_create_autocmd('LspAttach', {
-      group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
+      group = vim.api.nvim_create_augroup('lsp-attach', { clear = true }),
       callback = function(event)
         local map = function(keys, func, desc, mode)
           mode = mode or 'n'
-          vim.keymap.set(mode, keys, func, { buffer = event.buf, desc = desc })
+          vim.keymap.set(mode, keys, func, { buf = event.buf, desc = desc })
         end
 
         local client = vim.lsp.get_client_by_id(event.data.client_id)
@@ -24,7 +34,6 @@ return {
 
         -- Highlight references of the word under the cursor
         if client and client:supports_method('textDocument/documentHighlight', event.buf) then
-          local highlight_augroup = vim.api.nvim_create_augroup('kickstart-lsp-highlight', { clear = false })
           vim.api.nvim_create_autocmd({ 'CursorHold', 'CursorHoldI' }, {
             buffer = event.buf,
             group = highlight_augroup,
@@ -35,14 +44,6 @@ return {
             buffer = event.buf,
             group = highlight_augroup,
             callback = vim.lsp.buf.clear_references,
-          })
-
-          vim.api.nvim_create_autocmd('LspDetach', {
-            group = vim.api.nvim_create_augroup('kickstart-lsp-detach', { clear = true }),
-            callback = function(event2)
-              vim.lsp.buf.clear_references()
-              vim.api.nvim_clear_autocmds { group = 'kickstart-lsp-highlight', buffer = event2.buf }
-            end,
           })
         end
       end,
@@ -107,9 +108,12 @@ return {
     require('mason-lspconfig').setup {
       automatic_enable = true, -- Enable servers installed manually through :Mason
     }
+    -- Manually enable rust since we bypass Mason below
+    vim.lsp.enable 'rust_analyzer'
 
     -- Auto-install the above servers and other Mason-provided tools
-    local ensure_installed = vim.tbl_keys(servers or {})
+    -- EXCEPT rust, which should come through rustup
+    local ensure_installed = vim.tbl_filter(function(name) return name ~= 'rust_analyzer' end, vim.tbl_keys(servers))
     vim.list_extend(ensure_installed, {
       'ruff',
       'prettier',
@@ -125,7 +129,6 @@ return {
 
     for name, server in pairs(servers) do
       vim.lsp.config(name, server)
-      vim.lsp.enable(name)
     end
   end,
 }

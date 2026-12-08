@@ -7,7 +7,7 @@ vim.keymap.set(
   'i',
   '<S-CR>',
   '<cmd>lua require("orgmode").action("org_mappings.meta_return")<CR>',
-  { silent = true, buffer = true, desc = 'Meta return (insert mode)' }
+  { silent = true, buf = 0, desc = 'Meta return (insert mode)' }
 )
 
 -- Convenience mapping to convert md links to org
@@ -15,4 +15,4 @@ vim.keymap.set('n', '<leader>olc', function()
   local line = vim.api.nvim_get_current_line()
   local new_line = line:gsub('%[([^%]]+)%]%(([^)]+)%)', '[[%2][%1]]')
   vim.api.nvim_set_current_line(new_line)
-end, { buffer = true, desc = 'Convert markdown links on current line' })
+end, { buf = 0, desc = 'Convert markdown links on current line' })

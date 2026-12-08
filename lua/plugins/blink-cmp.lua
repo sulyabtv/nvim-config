@@ -10,7 +10,12 @@ return {
     'rafamadriz/friendly-snippets',
   },
   config = function()
-    require('luasnip').setup {}
+    require('luasnip').setup {
+      -- Leave a snippet once the cursor is outside it,
+      -- or forget it once its text is deleted
+      region_check_events = 'InsertEnter',
+      delete_check_events = 'TextChanged,InsertLeave',
+    }
 
     -- Fix for weird jumps that sometimes happen when pressing tab
     -- See https://github.com/L3MON4D3/LuaSnip/issues/258

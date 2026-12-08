@@ -141,12 +141,5 @@ return {
     }
 
     vim.cmd.colorscheme 'nordic'
-
-    -- schedule a colorscheme load to overcome half-loaded theme headache
-    vim.api.nvim_create_autocmd('VimEnter', {
-      callback = function()
-        vim.schedule(function() vim.cmd('colorscheme ' .. vim.g.colors_name) end)
-      end,
-    })
   end,
 }

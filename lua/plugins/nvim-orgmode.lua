@@ -2,7 +2,19 @@ return {
   'nvim-orgmode/orgmode',
   ft = 'org',
   cmd = 'Org',
-  keys = { '<leader>oa', '<leader>oc' }, -- agenda and capture from anywhere
+  keys = {
+    -- Agenda and capture from anywhere
+    {
+      '<leader>oa',
+      function() require('orgmode').action 'agenda.prompt' end,
+      desc = 'org agenda',
+    },
+    {
+      '<leader>oc',
+      function() require('orgmode').action 'capture.prompt' end,
+      desc = 'org capture',
+    },
+  },
   dependencies = { 'nvim-orgmode/org-bullets.nvim' },
   config = function()
     require('orgmode').setup {
@@ -20,6 +32,11 @@ return {
       org_agenda_hide_empty_blocks = true,
       org_agenda_text_search_extra_files = { 'agenda-archives' },
       org_agenda_span = 'week',
+      win_split_mode = function(name)
+        -- span the whole screen at the bottom
+        vim.cmd('botright 16split ' .. name)
+        vim.w.org_window_split_mode = 'horizontal'
+      end,
 
       org_priority_highest = 'A',
       org_priority_lowest = 'E',

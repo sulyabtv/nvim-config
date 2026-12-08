@@ -24,5 +24,5 @@ local function action(prefix)
     vim.lsp.buf.code_action { filter = function(a) return vim.startswith(a.title, prefix) end, apply = true }
   end
 end
-vim.keymap.set('n', 'x', action 'Skip updating', { buffer = buf, desc = 'Skip updating this plugin' })
-vim.keymap.set('n', 'D', action 'Delete', { buffer = buf, desc = 'Delete this plugin' })
+vim.keymap.set('n', 'x', action 'Skip updating', { buf = buf, desc = 'Skip updating this plugin' })
+vim.keymap.set('n', 'D', action 'Delete', { buf = buf, desc = 'Delete this plugin' })

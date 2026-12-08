@@ -1,14 +1,14 @@
 -- In TOC, use Tab instead of Space to open heading without closing TOC,
 -- and # instead of s to toggle numbering
 local buf = vim.api.nvim_get_current_buf()
-vim.keymap.set('n', '<Tab>', '<Cmd>call b:toc.activate_current(0)<CR>', { buffer = buf, nowait = true, silent = true, desc = 'Open entry, keep ToC' })
-vim.keymap.set('n', '#', '<Cmd>call b:toc.toggle_numbers()<CR>', { buffer = buf, nowait = true, silent = true, desc = 'Toggle numbering' })
+vim.keymap.set('n', '<Tab>', '<Cmd>call b:toc.activate_current(0)<CR>', { buf = buf, nowait = true, silent = true, desc = 'Open entry, keep ToC' })
+vim.keymap.set('n', '#', '<Cmd>call b:toc.toggle_numbers()<CR>', { buf = buf, nowait = true, silent = true, desc = 'Toggle numbering' })
 
 -- VimTeX sets its own maps after the FileType event fires, so drop <Space> and s afterwards
 vim.schedule(function()
   if not vim.api.nvim_buf_is_valid(buf) then return end
-  pcall(vim.keymap.del, 'n', '<Space>', { buffer = buf })
-  pcall(vim.keymap.del, 'n', 's', { buffer = buf })
+  pcall(vim.keymap.del, 'n', '<Space>', { buf = buf })
+  pcall(vim.keymap.del, 'n', 's', { buf = buf })
   -- which-key cached this buffer's maps while <Space> was still a nowait map and
   -- so skipped its leader trigger; drop the cache so it re-scans and attaches it
   pcall(function() require('which-key.buf').clear { buf = buf } end)
