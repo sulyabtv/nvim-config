@@ -15,17 +15,35 @@ vim.keymap.set('v', '<', '<gv', { desc = 'Indent left' })
 vim.keymap.set('v', '>', '>gv', { desc = 'Indent right' })
 
 -- M-/ to toggle comment
-vim.keymap.set({ 'n', 'v' }, '<M-/>', function() vim.cmd 'normal gcc' end, { desc = 'Toggle comment' })
+vim.keymap.set('n', '<M-/>', 'gcc', { remap = true, desc = 'Toggle comment' })
+vim.keymap.set('x', '<M-/>', 'gc', { remap = true, desc = 'Toggle comment' })
 vim.keymap.set({ 'i' }, '<M-/>', function() require('mini.comment').toggle_lines(vim.fn.line '.', vim.fn.line '.') end, { desc = 'Toggle comment' })
 
--- Double Esc to exit terminal mode
-vim.keymap.set('t', '<Esc><Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+-- Ctrl-Esc to exit terminal mode
+vim.keymap.set('t', '<C-Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+
+-- Terminal
+-- <leader>b shows the newest one or starts one
+-- <leader>B always starts one
+vim.keymap.set('n', '<leader>b', function()
+  local shells = vim.tbl_filter(function(b) return vim.bo[b].buftype == 'terminal' and vim.bo[b].filetype == '' end, vim.api.nvim_list_bufs())
+  if #shells > 0 then
+    vim.api.nvim_win_set_buf(0, shells[#shells])
+  else
+    vim.cmd.terminal()
+  end
+  vim.cmd.startinsert()
+end, { desc = 'Open terminal here' })
+vim.keymap.set('n', '<leader>B', function()
+  vim.cmd.terminal()
+  vim.cmd.startinsert()
+end, { desc = 'Open a new terminal here' })
 
 -- Highlight when yanking (copying) text
 vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'Highlight when yanking (copying) text',
-  group = vim.api.nvim_create_augroup('kickstart-highlight-yank', { clear = true }),
-  callback = function() vim.hl.on_yank() end,
+  group = vim.api.nvim_create_augroup('highlight-yank', { clear = true }),
+  callback = function() vim.hl.hl_op() end,
 })
 
 -- Toggle tmux status bar
@@ -48,8 +66,15 @@ vim.keymap.set('n', '<C-c>', '<cmd>%y+<cr>', { desc = 'Copy whole file to clipbo
 
 -- Only yanks go to the system clipboard.
 -- Delete/change/cut operations go to the `c` register instead.
-for _, k in ipairs { 'c', 'C', 'd', 'D', 'x', 'X' } do
-  vim.keymap.set({ 'n', 'x' }, k, '"c' .. k, { desc = k .. ' into the cut register' })
+for k, desc in pairs {
+  c = 'Change',
+  C = 'Change to end of line',
+  d = 'Delete',
+  D = 'Delete to end of line',
+  x = 'Delete char',
+  X = 'Delete char before cursor',
+} do
+  vim.keymap.set({ 'n', 'x' }, k, '"c' .. k, { desc = desc })
 end
 -- gp / gP paste from the cut register
 vim.keymap.set('n', 'gp', '"cp', { desc = 'Paste last cut after cursor' })
@@ -69,29 +94,10 @@ vim.keymap.set('x', 'p', function() paste_over_selection(false) end, { desc = 'P
 vim.keymap.set('x', 'gp', function() paste_over_selection(true) end, { desc = 'Paste last cut over selection' })
 vim.keymap.set('x', 'gP', '"cP', { desc = 'Paste last cut over selection (keep the cut)' })
 
--- Vim pack shortcuts
-vim.keymap.set('n', '<leader>pu', function() vim.pack.update(nil, { force = true }) end, { desc = 'Pack: update plugins' })
+-- Plugin management
+vim.keymap.set('n', '<leader>pu', '<Cmd>ZPack update<CR>', { desc = 'Pack: Update plugins' })
 vim.keymap.set('n', '<leader>pi', function() vim.pack.update(nil, { offline = true }) end, { desc = 'Pack: list installed plugins' })
-vim.keymap.set('n', '<leader>pd', function()
-  local names = {}
-  for _, p in ipairs(vim.pack.get()) do
-    if not p.active then names[#names + 1] = p.spec.name end
-  end
-  table.sort(names)
-
-  if #names == 0 then
-    vim.notify('No inactive plugins to delete.', vim.log.levels.INFO)
-    return
-  end
-
-  vim.ui.select(names, { prompt = 'Delete plugin:' }, function(choice)
-    if not choice then return end
-    if vim.fn.confirm('Delete ' .. choice .. '?', '&Yes\n&No', 2) == 1 then
-      local ok, err = pcall(vim.pack.del, { choice })
-      if not ok then vim.notify('Could not delete ' .. choice .. ': ' .. tostring(err), vim.log.levels.ERROR) end
-    end
-  end)
-end, { desc = 'Delete an inactive plugin' })
+vim.keymap.set('n', '<leader>pd', '<Cmd>ZPack clean<CR>', { desc = 'Pack: Delete unused plugins' })
 
 -- Yank absolute path of current file
 vim.keymap.set('n', '<leader>yp', function()
@@ -110,6 +116,7 @@ end, { desc = 'Yank relative path' })
 -- Open window splits
 vim.keymap.set('n', '<leader>-', '<Cmd>split<CR>', { desc = 'New horizontal split' })
 vim.keymap.set('n', '<leader>|', '<Cmd>vsplit<CR>', { desc = 'New vertical split' })
+vim.keymap.set('n', '<leader>=', '<C-w>=', { desc = 'Equally high and wide' })
 
 -- Close current tabpage/window
 vim.keymap.set('n', '<leader>xt', '<Cmd>tabclose<CR>', { desc = 'Close current tab' })
@@ -119,7 +126,7 @@ vim.keymap.set('n', '<leader>xn', '<Cmd>qa<CR>', { desc = 'Close Neovim' })
 -- Use q to close certain windows
 vim.api.nvim_create_autocmd('FileType', {
   group = vim.api.nvim_create_augroup('close-with-q', { clear = true }),
-  pattern = { 'qf', 'help', 'query' },
+  pattern = { 'qf', 'help', 'query', 'gitsigns-blame' },
   callback = function(ev)
     vim.bo[ev.buf].buflisted = false
     -- map after the ftplugin has run, and only if nothing else claimed q
@@ -131,7 +138,7 @@ vim.api.nvim_create_autocmd('FileType', {
       vim.keymap.set('n', 'q', function()
         if not pcall(vim.cmd.close) then return end -- last window: leave it
         pcall(vim.api.nvim_buf_delete, ev.buf, { force = true })
-      end, { buffer = ev.buf, silent = true, desc = 'Close window' })
+      end, { buf = ev.buf, silent = true, desc = 'Close window' })
     end)
   end,
 })
@@ -289,22 +296,31 @@ vim.keymap.set('s', '<S-Down>', '<C-o>gj', { desc = 'Select down (display line)'
 vim.keymap.set('s', '<S-Up>', '<C-o>gk', { desc = 'Select up (display line)' })
 
 -- Move around faster using M-<Up/Down/Left/Right>
-vim.keymap.set({ 'n', 'i', 'x' }, '<M-Right>', function()
+local function word_right()
   local line_before = vim.fn.line '.'
   local end_col = vim.fn.col { line_before, '$' }
   vim.cmd 'normal! w'
   if vim.fn.line '.' ~= line_before then
     vim.fn.cursor(line_before, end_col) -- don't move past end of line
   end
-end, { desc = 'Move one word right' })
+end
 
-vim.keymap.set({ 'n', 'i', 'x' }, '<M-Left>', function()
+local function word_left()
   local line_before = vim.fn.line '.'
   vim.cmd 'normal! b'
   if vim.fn.line '.' ~= line_before then
     vim.fn.cursor(line_before, 1) -- don't move past beginning of line
   end
-end, { desc = 'Move one word left' })
+end
+
+for _, key in ipairs { '<M-Right>', '<M-f>' } do
+  vim.keymap.set({ 'n', 'i', 'x' }, key, word_right, { desc = 'Move one word right' })
+  vim.keymap.set('c', key, '<S-Right>', { desc = 'Move one word right' })
+end
+for _, key in ipairs { '<M-Left>', '<M-b>' } do
+  vim.keymap.set({ 'n', 'i', 'x' }, key, word_left, { desc = 'Move one word left' })
+  vim.keymap.set('c', key, '<S-Left>', { desc = 'Move one word left' })
+end
 
 local function few_lines() return math.max(1, math.floor(vim.api.nvim_win_get_height(0) / 5)) end
 vim.keymap.set({ 'n', 'x' }, '<M-Up>', function() vim.cmd('normal! ' .. few_lines() .. 'gk') end, { desc = 'Jump up few lines' })
@@ -312,8 +328,9 @@ vim.keymap.set({ 'n', 'x' }, '<M-Down>', function() vim.cmd('normal! ' .. few_li
 vim.keymap.set('i', '<M-Up>', function() insert_display_line(few_lines() .. 'gk')() end, { desc = 'Jump up few lines' })
 vim.keymap.set('i', '<M-Down>', function() insert_display_line(few_lines() .. 'gj')() end, { desc = 'Jump down few lines' })
 
--- M-BS to delete word in insert mode
+-- M-BS to delete word in insert and command-line mode
 vim.keymap.set('i', '<M-BS>', '<C-g>u<C-w>', { desc = 'Delete word backward' })
+vim.keymap.set('c', '<M-BS>', '<C-w>', { desc = 'Delete word backward' })
 
 -- Add undo breakpoints at punctuation in insert mode
 for _, ch in ipairs { ',', '.', '!', '?', ';', ':' } do
@@ -324,9 +341,25 @@ end
 vim.keymap.set('n', '<leader>q', vim.diagnostic.setloclist, { desc = 'Open diagnostic quickfix list' })
 vim.keymap.set('n', '<leader>td', function() vim.diagnostic.enable(not vim.diagnostic.is_enabled()) end, { desc = 'Toggle diagnostics' })
 
+-- Toggle quickfix / location list windows
+vim.keymap.set('n', '<leader>tq', function()
+  if vim.fn.getqflist({ winid = 0 }).winid ~= 0 then
+    vim.cmd.cclose()
+  else
+    vim.cmd.copen()
+  end
+end, { desc = 'Toggle quickfix list' })
+vim.keymap.set('n', '<leader>tl', function()
+  if vim.fn.getloclist(0, { winid = 0 }).winid ~= 0 then
+    vim.cmd.lclose()
+  else
+    pcall(vim.cmd.lopen)
+  end
+end, { desc = 'Toggle location list' })
+
 -- Consistent indentation in different modes
-vim.keymap.set('n', '<C-t>', 'i<C-t><Esc>', { desc = 'Indent line right' })
-vim.keymap.set('n', '<C-S-t>', 'i<C-d><Esc>', { desc = 'Indent line left' })
+vim.keymap.set('n', '<C-t>', '>>', { desc = 'Indent line right' })
+vim.keymap.set('n', '<C-S-t>', '<<', { desc = 'Indent line left' })
 vim.keymap.set('i', '<C-S-t>', '<C-d>', { desc = 'Indent line left' })
 vim.keymap.set('x', '<C-t>', '>gv', { desc = 'Indent selection right' })
 vim.keymap.set('x', '<C-S-t>', '<gv', { desc = 'Indent selection left' })

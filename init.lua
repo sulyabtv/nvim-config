@@ -90,11 +90,8 @@ require 'options'
 -- [[ Basic Keymaps ]]
 require 'keymaps'
 
--- [[ Set up vim.pack ]]
+-- [[ Manage plugins ]]
 require 'pack'
-
--- [[ Configure and install plugins ]]
-require 'plugins'
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et

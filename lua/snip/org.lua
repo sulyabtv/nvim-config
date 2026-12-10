@@ -29,6 +29,16 @@ return {
       return ('%s Week %s [%s]--[%s]'):format(year, week, mon, sun)
     end, {}),
   }),
+  s('tasks', {
+    t '- ',
+    i(1),
+    t { '', '  - done', '    - ' },
+    i(2),
+    t { '', '  - in progress', '    - ' },
+    i(3),
+    t { '', '  - goals', '    - ' },
+    i(0),
+  }),
   s('link', {
     t '[[',
     i(1, 'target'),

@@ -9,7 +9,7 @@ vim.g.maplocalleader = ' '
 vim.g.have_nerd_font = true
 
 -- What to save when saving session/view
-vim.o.sessionoptions = 'blank,buffers,curdir,folds,globals,help,tabpages,winsize,winpos,terminal'
+vim.o.sessionoptions = 'buffers,curdir,folds,globals,help,tabpages,winsize,winpos'
 vim.o.viewoptions = 'cursor,folds'
 
 -- Make line numbers default in normal mode if focused
@@ -103,6 +103,7 @@ vim.o.splitbelow = true
 -- Display whitespace
 vim.o.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
+vim.opt.fillchars:append { eob = ' ' }
 
 -- Preview substitutions in buffer
 vim.o.inccommand = 'nosplit'
