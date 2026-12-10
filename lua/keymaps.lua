@@ -296,24 +296,31 @@ vim.keymap.set('s', '<S-Down>', '<C-o>gj', { desc = 'Select down (display line)'
 vim.keymap.set('s', '<S-Up>', '<C-o>gk', { desc = 'Select up (display line)' })
 
 -- Move around faster using M-<Up/Down/Left/Right>
-vim.keymap.set({ 'n', 'i', 'x' }, '<M-Right>', function()
+local function word_right()
   local line_before = vim.fn.line '.'
   local end_col = vim.fn.col { line_before, '$' }
   vim.cmd 'normal! w'
   if vim.fn.line '.' ~= line_before then
     vim.fn.cursor(line_before, end_col) -- don't move past end of line
   end
-end, { desc = 'Move one word right' })
+end
 
-vim.keymap.set({ 'n', 'i', 'x' }, '<M-Left>', function()
+local function word_left()
   local line_before = vim.fn.line '.'
   vim.cmd 'normal! b'
   if vim.fn.line '.' ~= line_before then
     vim.fn.cursor(line_before, 1) -- don't move past beginning of line
   end
-end, { desc = 'Move one word left' })
-vim.keymap.set('c', '<M-Right>', '<S-Right>', { desc = 'Move one word right' })
-vim.keymap.set('c', '<M-Left>', '<S-Left>', { desc = 'Move one word left' })
+end
+
+for _, key in ipairs { '<M-Right>', '<M-f>' } do
+  vim.keymap.set({ 'n', 'i', 'x' }, key, word_right, { desc = 'Move one word right' })
+  vim.keymap.set('c', key, '<S-Right>', { desc = 'Move one word right' })
+end
+for _, key in ipairs { '<M-Left>', '<M-b>' } do
+  vim.keymap.set({ 'n', 'i', 'x' }, key, word_left, { desc = 'Move one word left' })
+  vim.keymap.set('c', key, '<S-Left>', { desc = 'Move one word left' })
+end
 
 local function few_lines() return math.max(1, math.floor(vim.api.nvim_win_get_height(0) / 5)) end
 vim.keymap.set({ 'n', 'x' }, '<M-Up>', function() vim.cmd('normal! ' .. few_lines() .. 'gk') end, { desc = 'Jump up few lines' })

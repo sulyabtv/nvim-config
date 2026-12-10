@@ -5,6 +5,14 @@ return {
       animate = { enabled = true },
       bigfile = { enabled = true },
       bufdelete = { enabled = true },
+      image = {
+        enabled = true,
+        doc = {
+          enabled = true,
+          inline = true, -- render directly in buffer
+          float = true, -- fallback floating window if inline is disabled
+        },
+      },
       indent = { enabled = true },
       input = { enabled = true },
       lazygit = {

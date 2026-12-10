@@ -137,6 +137,9 @@ return {
         highlights.NoicePopupBorder.bg = P.light.bg
         highlights.NoiceCmdlinePopup.bg = P.light.bg
         highlights.BlinkCmpDoc.bg = P.light.bg
+
+        -- Use green for markdown inline code, matching org's ~code~
+        highlights['@markup.raw.markdown_inline'] = { fg = palette.green.base }
       end,
     }
 

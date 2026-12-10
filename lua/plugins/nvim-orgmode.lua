@@ -3,7 +3,6 @@ return {
   ft = 'org',
   cmd = 'Org',
   keys = {
-    -- Agenda and capture from anywhere
     {
       '<leader>oa',
       function() require('orgmode').action 'agenda.prompt' end,
@@ -54,54 +53,27 @@ return {
 
       org_agenda_custom_commands = {
         w = {
-          description = 'Work (tasks due)',
+          description = 'Work agenda',
           types = {
-            {
-              type = 'tags_todo',
-              match = '+work+DEADLINE<="<today>"|+work+SCHEDULED<="<today>"',
-              org_agenda_overriding_header = 'Work',
-            },
+            { type = 'agenda', org_agenda_tag_filter_preset = 'work' },
           },
         },
         p = {
-          description = 'Personal (tasks due)',
+          description = 'Personal agenda',
           types = {
-            {
-              type = 'tags_todo',
-              match = '+personal+DEADLINE<="<today>"|+personal+SCHEDULED<="<today>"',
-              org_agenda_overriding_header = 'Personal',
-            },
+            { type = 'agenda', org_agenda_tag_filter_preset = 'personal' },
           },
         },
         c = {
-          description = 'Chores (tasks due)',
+          description = 'Chores agenda',
           types = {
-            {
-              type = 'tags_todo',
-              match = '+chores+DEADLINE<="<today>"|+chores+SCHEDULED<="<today>"',
-              org_agenda_overriding_header = 'Chores',
-            },
+            { type = 'agenda', org_agenda_tag_filter_preset = 'chores' },
           },
         },
         h = {
-          description = 'Hobbies (tasks due)',
+          description = 'Hobbies agenda',
           types = {
-            {
-              type = 'tags_todo',
-              match = '+hobbies+DEADLINE<="<today>"|+hobbies+SCHEDULED<="<today>"',
-              org_agenda_overriding_header = 'Hobbies',
-            },
-          },
-        },
-        d = {
-          description = 'All tasks due',
-          types = {
-            {
-              type = 'tags_todo',
-              match = 'DEADLINE<="<today>"|SCHEDULED<="<today>"',
-              org_agenda_overriding_header = 'Due',
-              -- merge with agenda view if these can be excluded from it
-            },
+            { type = 'agenda', org_agenda_tag_filter_preset = 'hobbies' },
           },
         },
         n = {
@@ -173,16 +145,12 @@ return {
       end,
     })
 
-    vim.api.nvim_create_autocmd('ColorScheme', {
-      callback = function()
-        -- orgmode only defines its @org.* groups once the first org buffer is
-        -- opened, so previews of org files are plain text until then.
-        -- Define them with the colorscheme instead.
-        require('orgmode.colors.highlights').define_highlights()
-        -- Make verbatim visually distinct from code
-        vim.api.nvim_set_hl(0, '@org.verbatim', { link = 'Constant' })
-        vim.api.nvim_set_hl(0, '@org.verbatim.delimiter', { link = 'Constant' })
-      end,
-    })
+    -- Make verbatim visually distinct from code
+    local function verbatim_highlight()
+      vim.api.nvim_set_hl(0, '@org.verbatim', { link = 'Constant' })
+      vim.api.nvim_set_hl(0, '@org.verbatim.delimiter', { link = 'Constant' })
+    end
+    verbatim_highlight() -- the colorscheme is usually set before this lazy-loaded config runs
+    vim.api.nvim_create_autocmd('ColorScheme', { callback = verbatim_highlight })
   end,
 }
