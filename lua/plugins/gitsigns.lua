@@ -30,8 +30,8 @@ return {
         end, { desc = 'Jump to previous git change', buf = bufnr })
 
         -- Visual mode actions
-        vim.keymap.set('v', '<leader>ga', function() gitsigns.stage_hunk { vim.fn.line '.', vim.fn.line 'v' } end, { desc = 'Stage hunk', buf = bufnr })
-        vim.keymap.set('v', '<leader>gr', function() gitsigns.reset_hunk { vim.fn.line '.', vim.fn.line 'v' } end, { desc = 'Reset hunk', buf = bufnr })
+        vim.keymap.set('x', '<leader>ga', function() gitsigns.stage_hunk { vim.fn.line '.', vim.fn.line 'v' } end, { desc = 'Stage hunk', buf = bufnr })
+        vim.keymap.set('x', '<leader>gr', function() gitsigns.reset_hunk { vim.fn.line '.', vim.fn.line 'v' } end, { desc = 'Reset hunk', buf = bufnr })
 
         -- Normal mode actions
         vim.keymap.set('n', '<leader>ga', gitsigns.stage_hunk, { desc = 'Stage hunk', buf = bufnr })

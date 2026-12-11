@@ -23,7 +23,7 @@ return {
         MkdnPrevLink = false, -- free <S-Tab>
         MkdnFollowLink = false, -- gd / C-o instead
         MkdnEnter = { { 'i', 'n', 'v' }, '<CR>' }, -- list continuation
-        MkdnCreateLinkFromClipboard = { { 'n', 'v' }, '<leader>pl' },
+        MkdnCreateLinkFromClipboard = { { 'n', 'x' }, '<leader>pl' },
         MkdnUpdateNumbering = { 'n', '<leader>un' },
       },
     }

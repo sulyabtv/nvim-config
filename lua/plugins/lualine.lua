@@ -137,7 +137,21 @@ return {
         },
         lualine_c = {},
         lualine_x = {
-          { macro_recording, color = 'WarningMsg', separator = '%#LualineSepFill#\u{e0b3}' },
+          {
+            macro_recording,
+            color = function()
+              return {
+                fg = string.format(
+                  '#%06x',
+                  vim.api.nvim_get_hl(0, {
+                    name = 'WarningMsg',
+                    link = false,
+                  }).fg
+                ),
+              }
+            end,
+            separator = '%#LualineSepFill#\u{e0b3}',
+          },
           { 'searchcount', separator = '%#LualineSepFill#\u{e0b3}' },
           { 'lsp_status', separator = '%#LualineSepFill#\u{e0b3}' },
         },

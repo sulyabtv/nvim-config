@@ -1,3 +1,7 @@
+-- LaTeX quotes using mini pairs
+MiniPairs.map_buf(0, 'i', '`', { action = 'open', pair = "`'" })
+MiniPairs.map_buf(0, 'i', "'", { action = 'close', pair = "`'" })
+
 -- Latex reflow using latexindent
 vim.api.nvim_buf_create_user_command(0, 'TexReflow', function(a)
   if a.range == 0 then return end

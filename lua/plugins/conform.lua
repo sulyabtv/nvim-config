@@ -64,6 +64,6 @@ return {
       },
     }
 
-    vim.keymap.set({ 'n', 'v' }, '<leader>F', function() require('conform').format { async = true } end, { desc = 'Format buffer or selection' })
+    vim.keymap.set({ 'n', 'x' }, '<leader>F', function() require('conform').format { async = true } end, { desc = 'Format buffer or selection' })
   end,
 }

@@ -2,6 +2,9 @@ vim.opt_local.shiftwidth = 2
 vim.opt_local.tabstop = 2
 vim.opt_local.softtabstop = 2
 
+-- Custom formatexpr for org buffers to fix `gq` behavior
+vim.opt_local.formatexpr = "v:lua.require'util.org_format'()"
+
 -- Map "meta return" in insert mode
 vim.keymap.set(
   'i',

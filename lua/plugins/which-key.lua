@@ -28,17 +28,11 @@ local function builtins()
     { 'g<C-g>', desc = 'Word count and cursor position' },
     { 'g<C-a>', desc = 'Increment progressively', mode = 'x' },
     { 'g<C-x>', desc = 'Decrement progressively', mode = 'x' },
-    { 'gr', group = 'LSP' },
+    { 'gz', group = 'Surround', mode = { 'n', 'x' } },
 
     -- LSP
     { 'K', desc = 'Hover documentation' },
     { 'gO', desc = 'Document symbols' },
-    { 'gra', desc = 'Code action', mode = { 'n', 'x' } },
-    { 'gri', desc = 'Implementation' },
-    { 'grn', desc = 'Rename' },
-    { 'grr', desc = 'References' },
-    { 'grt', desc = 'Type definition' },
-    { 'grx', desc = 'Run code lens' },
 
     -- Macro
     { '@', desc = 'Run macro on each line', mode = 'x' },
@@ -52,7 +46,7 @@ local function builtins()
     { 'n', desc = 'Next match', mode = { 'n', 'x', 'o' } },
     { 'N', desc = 'Prev match', mode = { 'n', 'x', 'o' } },
     { '&', desc = 'Repeat last :s' },
-    { '<C-l>', desc = 'Clear search highlight, redraw' },
+    { '<C-l>', desc = 'Clear search highlight and cursors' },
 
     -- z
     { 'zj', desc = 'Start of next fold', mode = { 'n', 'x', 'o' } },
@@ -110,9 +104,46 @@ local function builtins()
     { ']i', desc = 'Show next line with word under cursor' },
     { '[I', desc = 'List all lines with word under cursor' },
 
+    -- Multicursor
+    { 'Q', desc = 'Toggle cursor' },
+    { 'Q', desc = 'Cursor on each line', mode = 'x' },
+    { 'zq', desc = 'Cursor at each {motion}', mode = { 'n', 'x' } },
+    { 'q=', desc = 'Toggle cursor follow mode' },
+    { 'gQ', desc = 'Restore last cursors' },
+
     -- Misc
     { 'Y', desc = 'Yank to end of line' },
   }
+
+  -- mini.ai
+  for _, p in ipairs { { 'a', 'a' }, { 'i', 'inner' } } do
+    for key, what in pairs {
+      f = 'function',
+      a = 'argument',
+      q = 'quote',
+      b = 'bracket',
+      ['?'] = 'custom edges (prompt)',
+    } do
+      spec[#spec + 1] = {
+        p[1] .. key,
+        desc = p[2] .. ' ' .. what,
+        mode = { 'o', 'x' },
+      }
+    end
+    for open, close in pairs { ['('] = ')', ['['] = ']', ['{'] = '}', ['<'] = '>' } do
+      local pair = open .. ' ' .. close
+      spec[#spec + 1] = {
+        p[1] .. open,
+        desc = p[2] .. ' ' .. pair .. (p[1] == 'i' and ', trim spaces' or ''),
+        mode = { 'o', 'x' },
+      }
+      spec[#spec + 1] = {
+        p[1] .. close,
+        desc = p[2] .. ' ' .. pair,
+        mode = { 'o', 'x' },
+      }
+    end
+  end
 
   -- <C-w>
   for key, desc in pairs {

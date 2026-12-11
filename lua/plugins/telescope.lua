@@ -139,6 +139,16 @@ return {
         -- <C-Space> fuzzy refine of the current results.
         egrepify = {},
         orgmode = { location_max_width = 30, tags_max_width = 30 },
+        undo = {
+          mappings = {
+            -- <CR> restores the selected state
+            i = {
+              ['<CR>'] = require('telescope-undo.actions').restore,
+              ['<C-y>'] = require('telescope-undo.actions').yank_additions,
+            },
+            n = { ['<CR>'] = require('telescope-undo.actions').restore },
+          },
+        },
         file_browser = {
           path = '%:p:h',
           select_buffer = true,

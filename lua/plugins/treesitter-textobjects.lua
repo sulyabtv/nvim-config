@@ -14,14 +14,10 @@ return {
       vim.keymap.set({ 'x', 'o' }, key, function() select.select_textobject(query, 'textobjects') end, { desc = desc })
     end
 
-    sel('af', '@function.outer', 'a function')
-    sel('if', '@function.inner', 'inner function')
     sel('ac', '@class.outer', 'a class')
     sel('ic', '@class.inner', 'inner class')
-    sel('aa', '@parameter.outer', 'a parameter')
-    sel('ia', '@parameter.inner', 'inner parameter')
-    sel('a?', '@conditional.outer', 'a conditional')
-    sel('i?', '@conditional.inner', 'inner conditional')
+    sel('ao', '@conditional.outer', 'a conditional')
+    sel('io', '@conditional.inner', 'inner conditional')
     sel('al', '@loop.outer', 'a loop')
     sel('il', '@loop.inner', 'inner loop')
 

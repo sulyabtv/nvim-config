@@ -11,7 +11,7 @@
 brew "bob"
 
 # Core
-cask "font-meslo-lg-nerd-font"  # icons (vim.g.have_nerd_font)
+cask "font-jetbrains-mono-nerd-font"
 brew "ripgrep"          # telescope grep
 brew "fd"               # telescope file search
 brew "tree-sitter-cli"  # nvim-treesitter compiles parsers with it
